@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band top">
+  <div class="wrap head">
+    <div>
+      <h1>Placement</h1>
+      <p class="lede">Prep sessions and primers from CSC, SigFi, BizTek and Disha, all in one player.</p>
+    </div>
+    <div class="progress" aria-live="polite">
+      <div class="pnum"><span id="doneCount">0</span><small> of <span id="totalCount">0</span> watched in <span id="secName"></span></small></div>
+      <div class="meter" role="progressbar" aria-label="Videos watched in this section" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" id="meter"><i id="meterFill"></i></div>
+    </div>
+  </div>
+  <nav class="wrap tabs" id="tabs" aria-label="Sections"></nav>
+</header>
+
+<main class="band body">
+  <div class="wrap">
+    <section class="player" aria-label="Video player">
+      <div class="screen" id="screen"></div>
+      <div class="nowbar">
+        <small id="nowSrc"></small>
+        <h2 id="nowTitle" class="nowt"></h2>
+      </div>
+    </section>
+
+    <div class="tools" id="tools">
+      <label class="search">
+        <span class="sr">Search videos</span>
+        <input id="q" type="search" placeholder="Search this section" autocomplete="off">
+      </label>
+      <div class="filters" role="group" aria-label="Filter">
+        <button type="button" class="chip on" data-f="all">All</button>
+        <button type="button" class="chip" data-f="todo">To watch</button>
+        <button type="button" class="chip" data-f="done">Watched</button>
+      </div>
+    </div>
+
+    <ol id="list" class="list"></ol>
+    <p id="empty" class="empty" hidden></p>
+
+    <p class="note">Videos play from Google Drive, so each file must be shared as "Anyone with the link". Zoom recordings can't play inside other sites, so they open in a new tab; add a Drive file ID in videos.js to play one here instead. Watched marks and notes are saved in this browser only.</p>
+  </div>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="videos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
