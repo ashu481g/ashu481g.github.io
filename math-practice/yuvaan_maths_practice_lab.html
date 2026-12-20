@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuvaan's Maths Practice Lab | Classes 1–3</title>
+<style>
+:root{--ink:#17243b;--muted:#61708a;--blue:#315fba;--blue2:#eaf1ff;--teal:#167c75;--teal2:#e7f6f3;--gold:#a96712;--gold2:#fff4df;--line:#dce4ef;--paper:#fff;--bg:#f4f7fb;--red:#b33a3a;--green:#24764c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#203d78,#3977b9);color:white;padding:26px 18px 22px}
+.wrap{max-width:1050px;margin:auto;padding:0 16px}h1{font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 5px}header p{margin:0;color:#e4edff}.sub{font-size:.92rem;opacity:.95}
+main{padding:20px 0 50px}.panel,.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 3px 14px #1c34500a}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+select,button{font:inherit;border-radius:10px;padding:10px 13px;border:1px solid var(--line);background:white;color:var(--ink)}
+button{cursor:pointer;font-weight:650}button.primary{background:var(--blue);color:white;border-color:var(--blue)}button.soft{background:var(--blue2);color:#234b99;border-color:#d5e2ff}button:disabled{opacity:.5;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stat{background:#f7f9fd;border-radius:12px;padding:12px}.stat strong{display:block;font-size:1.35rem}.stat span{font-size:.82rem;color:var(--muted)}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:16px}.side h2,.content h2{font-size:1.12rem;margin:0 0 12px}.topic-list{display:grid;gap:7px}.topic{width:100%;text-align:left;background:#fff;border-color:var(--line);font-weight:550}.topic.active{background:var(--blue2);border-color:#b9cdf9;color:#234b99}
+.pill{display:inline-block;border-radius:999px;padding:3px 9px;font-size:.75rem;font-weight:700;background:var(--teal2);color:var(--teal)}
+.concept{background:#f7faff;border-left:4px solid var(--blue);padding:13px 15px;border-radius:9px;margin:12px 0}.example{background:var(--gold2);border-left:4px solid #d89b3d;padding:12px 15px;border-radius:9px;margin:12px 0}
+.question{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}.qtop{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:.85rem}.qtext{font-size:1.12rem;font-weight:650;margin:12px 0}.options{display:grid;gap:8px}.option{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:white}.option.selected{border-color:var(--blue);background:var(--blue2)}.option.correct{border-color:#8ac7a5;background:#eaf8ef}.option.wrong{border-color:#e3a0a0;background:#fff0f0}
+.feedback{padding:12px;border-radius:10px;margin-top:12px}.good{background:#eaf8ef;color:#185c37}.bad{background:#fff0f0;color:#8b2929}.muted{color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.hidden{display:none}.progress{height:9px;background:#e8edf5;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--teal);width:0}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.side{order:0}.content{order:1}}
+@media print{header{background:#fff;color:#17243b;border-bottom:2px solid #17243b}header p{color:#333}.toolbar,.side,.actions,button{display:none!important}.layout{display:block}.panel,.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Yuvaan's Maths Practice Lab</h1>
+<p>Class 1 → Class 2 → Class 3 · Learn the idea, try examples, then practise.</p>
+<p class="sub">For parent-supervised practice · No timer pressure · Answers and explanations included</p>
+</div></header>
+<main class="wrap">
+<div class="toolbar">
+<label>Learning level:
+<select id="level"><option value="1">Class 1 foundations</option><option value="2" selected>Class 2 foundations</option><option value="3">Class 3 readiness</option></select></label>
+<label>Question difficulty:
+<select id="difficulty"><option value="all">All levels</option><option value="easy">Start here</option><option value="medium">Practise</option><option value="challenge">Challenge</option></select></label>
+<button class="soft" onclick="resetProgress()">Reset score</button>
+<button class="soft" onclick="window.print()">Print this page</button>
+</div>
+<div class="stats">
+<div class="stat"><strong id="attempted">0</strong><span>Questions attempted</span></div>
+<div class="stat"><strong id="correct">0</strong><span>Correct answers</span></div>
+<div class="stat"><strong id="accuracy">—</strong><span>Accuracy</span></div>
+</div>
+<div class="progress"><span id="progressbar"></span></div>
+<div class="layout">
+<aside class="panel side"><h2>Choose a topic</h2><div class="topic-list" id="topics"></div>
+<p class="muted" style="font-size:.85rem;margin-top:14px">Parent tip: ask Yuvaan to explain how he got the answer. Understanding matters more than speed.</p></aside>
+<section class="panel content">
+<div id="lesson"></div>
+<div class="question" id="questionBox">
+<div class="qtop"><span id="qnumber">Question</span><span id="qlevel" class="pill">Easy</span></div>
+<div class="qtext" id="qtext"></div>
+<div class="options" id="options"></div>
+<div id="feedback" class="hidden"></div>
+<div class="actions">
+<button class="primary" id="checkBtn" onclick="checkAnswer()">Check answer</button>
+<button class="soft" id="hintBtn" onclick="showHint()">Show a hint</button>
+<button class="soft" id="nextBtn" onclick="nextQuestion()" disabled>Next question →</button>
+</div>
+<div id="hint" class="muted hidden" style="margin-top:10px"></div>
+</div>
+</section>
+</div>
+</main>
+<footer>Made for guided learning. Questions are original practice questions inspired by primary-school mathematics and Olympiad-style reasoning; they are not reproduced SOF examination questions.</footer>
+<script>
+const lessons = {
+1:[
+{topic:"Counting & number sense",concept:"Numbers tell us how many. Count objects one by one, then read and write the number. Compare two numbers by checking which has more. For two-digit numbers, look at tens first, then ones.",example:"Example: 24 means 2 tens and 4 ones. 24 is greater than 19 because 2 tens are more than 1 ten.",qs:[
+["Count on: 18, 19, 20, __.",["21","22","19","23"],0,"After 20 comes 21.","Say the numbers aloud: 18, 19, 20, 21." ,"easy"],
+["Which number is greatest?",["27","17","22","9"],0,"Compare the tens digits first.","27 has 2 tens; the others have fewer tens.","easy"],
+["How many tens are there in 46?",["4","6","46","40"],0,"Look at the digit in the tens place.","In 46, 4 is in the tens place: 4 tens.","medium"],
+["Which number comes just before 50?",["49","51","40","48"],0,"Count one step backwards from 50.","One less than 50 is 49.","easy"],
+["I am greater than 30 and less than 33. Who am I?",["29","31","33","34"],1,"There are only two whole numbers between 30 and 33.","31 and 32 both fit, but only 31 is offered.","challenge"]
+]},
+{topic:"Addition & subtraction",concept:"Addition joins groups. Subtraction takes away or finds the difference. Use objects, fingers, a number line or tens-and-ones blocks before trying mental calculations.",example:"Example: 8 + 5 = 13. Think 8 + 2 = 10, then add the remaining 3. So the answer is 13.",qs:[
+["7 + 6 = ?",["12","13","14","11"],1,"Make 10: add 3 to 7, then add the remaining 3.","7 + 6 = 13.","easy"],
+["15 − 8 = ?",["6","7","8","9"],1,"Count forward from 8 to 15.","8 to 15 is 7 steps, so 15 − 8 = 7.","easy"],
+["There are 9 red beads and 4 blue beads. How many altogether?",["12","13","14","15"],1,"Altogether means add.","9 + 4 = 13 beads.","medium"],
+["A box had 18 crayons. 6 were used. How many are left?",["11","12","13","14"],1,"Left means subtract.","18 − 6 = 12 crayons.","medium"]
+]},
+{topic:"Shapes & patterns",concept:"A 2D shape is flat. A triangle has 3 sides, a square has 4 equal sides, and a rectangle has 4 sides with opposite sides equal. A pattern repeats in a rule.",example:"Example: red, blue, red, blue, __. The rule alternates red and blue, so the next colour is red.",qs:[
+["How many sides does a triangle have?",["2","3","4","5"],1,"Count the straight edges.","A triangle has 3 sides.","easy"],
+["Which shape has 4 equal sides?",["Circle","Triangle","Square","Oval"],2,"Think of a shape like a square tile.","A square has 4 equal sides.","easy"],
+["Complete the pattern: 2, 4, 6, 8, __.",["9","10","11","12"],1,"The number increases by 2 each time.","8 + 2 = 10.","medium"],
+["Which object is shaped most like a sphere?",["Ball","Book","Door","Plate"],0,"Think of a round object you can roll in every direction.","A ball is a sphere.","easy"]
+]}
+],
+2:[
+{topic:"Place value & numbers",concept:"A digit's place tells its value. In a three-digit number, the places are hundreds, tens and ones. Compare numbers from left to right: hundreds first, then tens, then ones.",example:"Example: 352 = 3 hundreds + 5 tens + 2 ones = 300 + 50 + 2.",qs:[
+["What is the value of 6 in 264?",["6","60","600","26"],1,"The 6 is in the tens place.","6 tens = 60.","easy"],
+["Which is the smallest number?",["408","480","804","840"],0,"Compare the hundreds digits first.","408 and 480 have 4 hundreds; compare tens: 0 is less than 8.","medium"],
+["What number is 300 + 40 + 7?",["347","374","437","3047"],0,"Put 3 hundreds, 4 tens and 7 ones together.","The number is 347.","easy"],
+["What comes next: 125, 130, 135, __?",["136","140","145","150"],1,"Find how much is added each time.","The pattern adds 5, so 135 + 5 = 140.","medium"]
+]},
+{topic:"Addition & subtraction",concept:"For larger numbers, line up ones under ones, tens under tens and hundreds under hundreds. Add or subtract one column at a time. Regroup when a column has 10 or more ones, or when there are not enough ones to subtract.",example:"Example: 46 + 27. Ones: 6 + 7 = 13 (write 3, carry 1 ten). Tens: 4 + 2 + 1 = 7. Answer: 73.",qs:[
+["36 + 28 = ?",["54","64","64","74"],1,"Add ones first: 6 + 8 = 14.","Write 4 ones and carry 1 ten; 3 + 2 + 1 = 6 tens. Answer 64.","easy"],
+["72 − 35 = ?",["37","47","43","27"],0,"You cannot take 5 ones from 2 ones; regroup one ten.","72 becomes 6 tens and 12 ones. 12 − 5 = 7; 6 tens − 3 tens = 3. Answer 37.","medium"],
+["A library has 125 storybooks and 48 picture books. How many books altogether?",["163","173","183","193"],1,"Altogether means add 125 and 48.","125 + 48 = 173 books.","medium"],
+["Mira had ₹100. She spent ₹37. How much money is left?",["₹53","₹63","₹67","₹73"],1,"Find the difference: 100 − 37.","₹100 − ₹37 = ₹63.","challenge"]
+]},
+{topic:"Multiplication & sharing",concept:"Multiplication is equal groups or repeated addition. 4 × 3 means 4 groups of 3, or 3 + 3 + 3 + 3. Division can mean sharing equally or making equal groups.",example:"Example: 3 plates have 4 biscuits each. 4 + 4 + 4 = 12, so 3 × 4 = 12.",qs:[
+["There are 4 bags with 3 marbles in each. How many marbles?",["7","12","14","16"],1,"Add 3 four times, or calculate 4 × 3.","4 × 3 = 12 marbles.","easy"],
+["5 × 2 = ?",["7","10","12","15"],1,"Think of 5 groups of 2.","2 + 2 + 2 + 2 + 2 = 10.","easy"],
+["12 sweets are shared equally among 3 children. How many each?",["3","4","6","9"],1,"Share 12 into 3 equal groups.","12 ÷ 3 = 4 sweets each.","medium"],
+["Which multiplication sentence matches 4 + 4 + 4?",["2 × 4","3 × 4","4 × 4","3 × 3"],1,"There are 3 groups, with 4 in each group.","3 × 4 = 12.","medium"]
+]},
+{topic:"Measurement, time & money",concept:"Measure length, mass and capacity using suitable units. Read clocks by noticing the hour hand and minute hand. Add or subtract money amounts just as you do with numbers.",example:"Example: 1 metre = 100 centimetres. If a pencil is 15 cm and another is 10 cm, together they measure 25 cm.",qs:[
+["How many centimetres are in 1 metre?",["10","50","100","1000"],2,"A metre is made of 100 centimetres.","1 m = 100 cm.","easy"],
+["What time is 30 minutes after 3:00?",["3:15","3:30","4:00","4:30"],1,"Half an hour is 30 minutes.","30 minutes after 3:00 is 3:30.","easy"],
+["₹20 + ₹15 = ?",["₹25","₹30","₹35","₹40"],2,"Add the rupee amounts.","20 + 15 = ₹35.","easy"],
+["Which is heavier?",["1 kg cotton","1 kg rice","Both weigh the same","Cannot tell"],2,"Read the number and unit carefully.","Both are 1 kilogram, so they weigh the same.","challenge"]
+]},
+{topic:"Logical reasoning & patterns",concept:"Look for a rule: numbers may increase, decrease, alternate or repeat. In reasoning questions, compare carefully and explain the rule before choosing an answer.",example:"Example: 3, 6, 9, 12, __. Each number increases by 3, so the next is 15.",qs:[
+["Find the missing number: 5, 10, 15, __, 25.",["18","20","22","30"],1,"The numbers go up in equal jumps.","Add 5: the missing number is 20.","easy"],
+["Which one does not belong?",["Triangle","Square","Circle","Rectangle"],0,"Three choices have something in common: they have 4 or 0 straight sides? Think carefully.","This question is ambiguous if using side count. Circle is the only shape with no straight sides; triangle is not the intended odd one. Discuss why before answering.","challenge"],
+["If MONDAY is followed by TUESDAY, what follows WEDNESDAY?",["Monday","Thursday","Friday","Sunday"],1,"Think of the order of the days of the week.","Thursday follows Wednesday.","easy"],
+["Ravi is taller than Aman. Aman is taller than Kabir. Who is shortest?",["Ravi","Aman","Kabir","Cannot say"],2,"Arrange them from tallest to shortest.","Ravi > Aman > Kabir, so Kabir is shortest.","medium"]
+]}
+],
+3:[
+{topic:"Numbers to 1000 and beyond",concept:"Read, write, compare and arrange three- and four-digit numbers. Use place value to break a number into hundreds, tens and ones. Estimate by rounding when a close answer is enough.",example:"Example: 2,406 = 2 thousands + 4 hundreds + 0 tens + 6 ones.",qs:[
+["What is the value of 7 in 3,742?",["7","70","700","7000"],2,"The 7 is in the hundreds place.","Its value is 700.","easy"],
+["Which number is greatest?",["2,089","2,809","2,098","2,890"],3,"Compare hundreds after the thousands are equal.","2,890 has 8 hundreds, so it is greatest.","medium"],
+["What is 500 + 60 + 9?",["569","596","659","5069"],0,"Combine hundreds, tens and ones.","The number is 569.","easy"],
+["Round 347 to the nearest ten.",["340","345","350","400"],2,"Look at the ones digit. Five or more rounds up.","347 rounds to 350.","medium"]
+]},
+{topic:"Operations & word problems",concept:"Choose the operation from the situation. Add to combine, subtract to find what remains or the difference, multiply for equal groups, and divide to share equally. Check whether your answer makes sense.",example:"Example: 6 packets have 8 stickers each. 6 × 8 = 48 stickers.",qs:[
+["248 + 136 = ?",["374","384","394","404"],1,"Add ones, tens and hundreds, regrouping as needed.","248 + 136 = 384.","medium"],
+["500 − 268 = ?",["222","232","242","332"],1,"Regroup across the zeros, then subtract.","500 − 268 = 232.","challenge"],
+["There are 7 trays with 6 cupcakes on each. How many cupcakes?",["36","40","42","48"],2,"This is 7 equal groups of 6.","7 × 6 = 42 cupcakes.","medium"],
+["36 pencils are packed equally into 4 boxes. How many in each box?",["8","9","10","12"],1,"Share 36 equally among 4 boxes.","36 ÷ 4 = 9 pencils.","medium"]
+]},
+{topic:"Fractions, shapes & measurement",concept:"A fraction describes equal parts of a whole. The denominator tells how many equal parts make the whole; the numerator tells how many parts are being considered. Identify shapes by their sides, corners and properties.",example:"Example: If a pizza is cut into 4 equal pieces and you eat 1, you ate 1/4.",qs:[
+["A shape is divided into 4 equal parts. 1 part is shaded. What fraction is shaded?",["1/2","1/3","1/4","4/1"],2,"One of four equal parts is shaded.","The fraction is 1/4.","easy"],
+["How many sides does a hexagon have?",["5","6","7","8"],1,"A hexagon is a six-sided polygon.","It has 6 sides.","easy"],
+["Which unit is most suitable for measuring the length of a classroom?",["Millimetres","Centimetres","Metres","Litres"],2,"A classroom is much longer than a pencil.","Metres are suitable for room length.","medium"],
+["A ribbon is 80 cm long. 25 cm is cut off. How much remains?",["45 cm","55 cm","65 cm","105 cm"],1,"Subtract the piece cut off from the total.","80 − 25 = 55 cm.","medium"]
+]},
+{topic:"Time, money & data",concept:"Read time to the nearest minute when possible, work out simple durations, add money and calculate change. Read tables and pictographs by checking what each symbol represents.",example:"Example: A pictograph key says ★ = 2 books. Three stars represent 3 × 2 = 6 books.",qs:[
+["A film starts at 2:15 and ends at 3:00. How long is it?",["30 minutes","40 minutes","45 minutes","60 minutes"],2,"Count from 2:15 to 3:00.","There are 45 minutes.","medium"],
+["You pay ₹50 for an item costing ₹32. What change should you get?",["₹12","₹18","₹20","₹22"],1,"Find 50 − 32.","You should get ₹18.","medium"],
+["A chart shows 4 stars. Each star means 3 students. How many students?",["7","12","16","43"],1,"Multiply the number of stars by 3.","4 × 3 = 12 students.","easy"],
+["Which is the best estimate for 198 + 302?",["About 300","About 400","About 500","About 600"],2,"Round 198 to 200 and 302 to 300.","200 + 300 = about 500.","challenge"]
+]},
+{topic:"Olympiad reasoning & HOTS",concept:"Olympiad questions often combine two ideas. Read the whole question, underline important information, work step by step, and check whether the answer fits every condition.",example:"Example: I am an even number between 20 and 30. My digits add to 8. Possible answer: 26 (2 + 6 = 8).",qs:[
+["A number has 4 tens and 7 ones. Add 5 to it. What is the result?",["42","47","52","57"],3,"First make the number, then add 5.","47 + 5 = 52. Correct answer is 52.","challenge"],
+["There are 3 children. Each has 2 red balloons and 1 blue balloon. How many balloons altogether?",["6","7","8","9"],3,"Each child has 3 balloons. Multiply 3 children by 3 balloons.","3 × 3 = 9 balloons.","medium"],
+["Find the next number: 1, 4, 9, 16, __.",["20","24","25","36"],2,"These are square numbers: 1×1, 2×2, 3×3, 4×4.","The next is 5 × 5 = 25.","challenge"],
+["A two-digit number has 3 tens. Its ones digit is double its tens digit. What is the number?",["36","63","39","33"],0,"The tens digit is 3. Double 3 for the ones digit.","The number is 36.","challenge"]
+]}
+]
+};
+let level=2, topicIndex=0, qIndex=0, selected=null, done=false, attempted=0, correct=0, topicList=[];
+function getTopics(){return lessons[level];}
+function filteredQs(){let qs=getTopics()[topicIndex].qs;let d=document.getElementById('difficulty').value;return qs.filter(q=>d==='all'||q[5]===d);}
+function renderTopics(){let el=document.getElementById('topics');el.innerHTML='';getTopics().forEach((t,i)=>{let b=document.createElement('button');b.className='topic'+(i===topicIndex?' active':'');b.textContent=t.topic;b.onclick=()=>{topicIndex=i;qIndex=0;render();};el.appendChild(b);});}
+function render(){
+ renderTopics();let t=getTopics()[topicIndex];
+ document.getElementById('lesson').innerHTML=`<span class="pill">Class ${level} · Concept lesson</span><h2 style="margin-top:10px">${t.topic}</h2><div class="concept"><strong>Understand the idea</strong><br>${t.concept}</div><div class="example"><strong>Worked example</strong><br>${t.example}</div><p class="muted">Now try the questions. Ask Yuvaan to explain his thinking aloud.</p>`;
+ let qs=filteredQs();if(!qs.length){document.getElementById('questionBox').innerHTML='<p>No questions match this difficulty filter for this topic. Choose “All levels” or another difficulty.</p>';return;}
+ qIndex=Math.min(qIndex,qs.length-1);selected=null;done=false;
+ let q=qs[qIndex];document.getElementById('qnumber').textContent=`Question ${qIndex+1} of ${qs.length}`;
+ document.getElementById('qlevel').textContent=q[5]==='easy'?'Start here':q[5]==='medium'?'Practise':'Challenge';
+ document.getElementById('qtext').textContent=q[0];
+ let opts=document.getElementById('options');opts.innerHTML='';
+ q[1].forEach((o,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+o;b.onclick=()=>{if(done)return;selected=i;[...opts.children].forEach(x=>x.classList.remove('selected'));b.classList.add('selected');};opts.appendChild(b);});
+ document.getElementById('feedback').className='hidden';document.getElementById('feedback').textContent='';
+ document.getElementById('hint').className='muted hidden';document.getElementById('hint').textContent='';
+ document.getElementById('checkBtn').disabled=false;document.getElementById('nextBtn').disabled=true;
+ document.getElementById('questionBox').style.display='block';
+}
+function checkAnswer(){
+ if(selected===null){alert('Choose an answer first.');return;}if(done)return;
+ let q=filteredQs()[qIndex],fb=document.getElementById('feedback');attempted++;done=true;
+ let right=selected===q[2];if(right)correct++;
+ [...document.getElementById('options').children].forEach((b,i)=>{if(i===q[2])b.classList.add('correct');else if(i===selected)b.classList.add('wrong');});
+ fb.className='feedback '+(right?'good':'bad');
+ fb.innerHTML=(right?'<strong>Well done!</strong>':'<strong>Good try. Let us learn from it.</strong>')+'<br>'+q[3]+'<br><strong>Explanation:</strong> '+q[4];
+ document.getElementById('checkBtn').disabled=true;document.getElementById('nextBtn').disabled=false;updateStats();
+}
+function showHint(){let q=filteredQs()[qIndex];let h=document.getElementById('hint');h.textContent='Hint: '+q[3];h.className='muted';}
+function nextQuestion(){let qs=filteredQs();if(qIndex<qs.length-1)qIndex++;else{qIndex=0;topicIndex=(topicIndex+1)%getTopics().length;}render();}
+function updateStats(){document.getElementById('attempted').textContent=attempted;document.getElementById('correct').textContent=correct;document.getElementById('accuracy').textContent=attempted?Math.round(correct/attempted*100)+'%':'—';document.getElementById('progressbar').style.width=(attempted?Math.min(100,attempted/40*100):0)+'%';}
+function resetProgress(){attempted=0;correct=0;updateStats();}
+document.getElementById('level').addEventListener('change',e=>{level=Number(e.target.value);topicIndex=0;qIndex=0;render();});
+document.getElementById('difficulty').addEventListener('change',()=>{qIndex=0;render();});
+render();updateStats();
+</script>
+</body></html>
