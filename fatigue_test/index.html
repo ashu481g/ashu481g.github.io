@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maths focus test</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbfdff;--grid:#dbe8f6;--ink:#17336b;--red:#d94b4b;--card:#fff;--go:#1f7a55;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--paper:#101a2e;--grid:#1d2b48;--ink:#e5edff;--red:#ff8585;--card:#17233c;--go:#63d3a3}}
+body{margin:0;font:500 18px/1.45 "Baloo 2",system-ui,sans-serif;color:var(--ink);background:var(--paper) repeating-linear-gradient(var(--grid) 0 1px,transparent 1px 28px);}
+main{max-width:640px;margin:auto;padding:20px 16px 40px;border-left:2px solid var(--red);min-height:100vh;box-sizing:border-box}
+h1{margin:0 0 12px;font-size:1.7rem}h2{font-size:1.2rem}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:8px 14px}
+button{cursor:pointer}.go{background:var(--go);color:var(--paper);border-color:var(--go)}
+label{display:flex;justify-content:space-between;gap:8px;margin:8px 0;align-items:center}input[type=number]{width:80px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center;justify-content:space-between}
+#sum{font-size:clamp(3rem,15vw,5rem);font-weight:700;text-align:center}
+#ans{font-size:2.5rem;text-align:center;min-height:1.45em;border-bottom:3px solid var(--ink)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.pad button{font-size:1.8rem}
+.faces button{flex:1;font-size:2rem;padding:8px 0}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card);font-size:.9rem}td,th{border:1px solid var(--grid);padding:4px 6px;text-align:center}
+</style></head><body><main id="app"></main>
+<script>
+const KEY='mathsFocus.v1',app=document.getElementById('app');
+let data=[],S=null,tick=null,storeOK=true;
+try{data=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){storeOK=false}
+let cfg={blocks:3,mins:6,rest:3};
+try{cfg=JSON.parse(localStorage.getItem(KEY+'.cfg'))||cfg}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){storeOK=false}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const clock=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const $=id=>document.getElementById(id);
+function show(h){clearInterval(tick);app.innerHTML=h;scrollTo(0,0)}
+
+function home(){S=null;
+show(`<h1>Maths focus test</h1><p>For parents: same time, same device, same settings, for 7 to 10 days.</p>
+${storeOK?'':'<p style="color:var(--red)">This browser is not saving results. Download them after each test.</p>'}
+<label>Number of blocks <input id="b" type="number" min="2" max="5" value="${cfg.blocks}"></label>
+<label>Minutes per block <input id="m" type="number" min="1" max="10" value="${cfg.mins}"></label>
+<label>Break between blocks (minutes) <input id="r" type="number" min="1" max="10" value="${cfg.rest}"></label>
+<div class="row"><button id="p">Practice for 1 minute</button><button class="go" id="s">Start today’s test</button></div>
+${history()}`);
+const read=()=>{const n=(id,lo,hi,d)=>Math.min(hi,Math.max(lo,Math.round(+$(id).value)||d));cfg={blocks:n('b',2,5,3),mins:n('m',1,10,6),rest:n('r',1,10,3)};try{localStorage.setItem(KEY+'.cfg',JSON.stringify(cfg))}catch(e){}};
+$('p').onclick=()=>{read();start(true)};$('s').onclick=()=>{read();start(false)};
+if($('csv')){$('csv').onclick=csv;$('del').onclick=()=>{const b=$('del');if(b.dataset.sure){data=[];save();home()}else{b.dataset.sure=1;b.textContent='Tap again to erase all results'}}}}
+
+function start(practice){S={practice,c:practice?{blocks:1,mins:1,rest:1}:{...cfg},i:0,n:0,rec:{date:new Date().toLocaleString('en-IN'),set:`${cfg.blocks}x${cfg.mins}, break ${cfg.rest}`,blocks:[]}};
+practice?block():rate('How tired do you feel now?',v=>{S.before=v;block()})}
+
+function rate(q,done){show(`<h1>${q}</h1><div class="row faces">${['😀','🙂','😐','😓','😫'].map((f,i)=>`<button data-v="${i+1}">${f}<br><small>${i+1}</small></button>`).join('')}</div><p>1 is fresh, 5 is very tired.</p>`);
+app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>done(+b.dataset.v))}
+
+function question(){const t=S.n++%3;let a,b;
+if(t===0){a=rnd(10,69);b=rnd(10,99-a);S.q=[`${a} + ${b}`,a+b]}
+else if(t===1){a=rnd(30,99);b=rnd(10,a-10);S.q=[`${a} − ${b}`,a-b]}
+else{a=[2,5,10][rnd(0,2)];b=rnd(1,10);S.q=[`${a} × ${b}`,a*b]}
+S.typed='';S.qms=0}
+
+function block(){S.B={done:0,right:0,drift:0,asked:0,pauseMs:0,ms:0,times:[],before:S.before};S.left=S.c.mins*60000;question();play()}
+
+function play(){
+show(`<div class="row"><span>${S.practice?'Practice':`Block ${S.i+1} of ${S.c.blocks}`}</span><b id="t"></b><span id="n">Sums: ${S.B.done}</span></div>
+<div id="sum">${S.q[0]}</div><div id="ans" aria-live="polite">${S.typed}</div>
+<div class="pad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'].map(k=>`<button data-k="${k}" ${k==='OK'?'class="go"':''}>${k}</button>`).join('')}</div>
+<div class="row"><button id="brk">I need a break</button><button id="dr">Parent: drifted (${S.B.drift})</button><button id="end">Stop test</button></div>`);
+app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>key(b.dataset.k));
+$('brk').onclick=pause;$('dr').onclick=()=>{S.B.drift++;$('dr').textContent=`Parent: drifted (${S.B.drift})`};$('end').onclick=()=>finishBlock(true);
+let last=Date.now();
+const step=()=>{const now=Date.now(),d=Math.min(now-last,S.left);last=now;S.left-=d;S.B.ms+=d;S.qms+=d;$('t').textContent=clock(S.left);if(S.left<=0)finishBlock(false)};
+S.step=step;step();tick=setInterval(step,250)}
+
+function key(k){S.step();if(!$('ans'))return;
+if(k==='⌫')S.typed=S.typed.slice(0,-1);
+else if(k==='OK'){if(!S.typed)return;S.B.done++;if(+S.typed===S.q[1])S.B.right++;S.B.times.push(S.qms);question();$('sum').textContent=S.q[0];$('n').textContent='Sums: '+S.B.done}
+else if(S.typed.length<3)S.typed+=k;
+$('ans').textContent=S.typed}
+addEventListener('keydown',e=>{if(!$('sum'))return;const k=e.key==='Enter'?'OK':e.key==='Backspace'?'⌫':/^\d$/.test(e.key)?e.key:null;if(k){e.preventDefault();key(k)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('sum'))pause()});
+
+function pause(){S.step();if(!$('sum'))return;S.B.asked++;const from=Date.now();
+show(`<h1>Break time</h1><p>Stretch or drink some water. The test clock has stopped.</p><h2 id="t">0:00</h2><button class="go" id="back">Continue</button>`);
+tick=setInterval(()=>$('t').textContent=clock(Date.now()-from),500);
+$('back').onclick=()=>{S.B.pauseMs+=Date.now()-from;question();play()}}
+
+function finishBlock(stopped){clearInterval(tick);
+if(S.practice){show('<h1>Practice done</h1><button class="go" id="h">Go to start</button>');$('h').onclick=home;return}
+rate('How tired do you feel now?',v=>{const B=S.B,t=B.times;
+S.rec.blocks.push({done:B.done,pct:B.done?Math.round(100*B.right/B.done):0,perMin:B.ms?+(B.done/(B.ms/60000)).toFixed(1):0,secs:t.length?+(t.reduce((a,b)=>a+b,0)/t.length/1000).toFixed(1):0,drift:B.drift,breaks:B.asked,breakSecs:Math.round(B.pauseMs/1000),before:B.before,after:v,mins:+(B.ms/60000).toFixed(1),full:!stopped});
+if(S.i===0)data.push(S.rec);save();S.before=v;S.i++;
+if(stopped||S.i>=S.c.blocks){show('<h1>All done. Well tried! 🌟</h1><button class="go" id="h">Show results to parent</button>');$('h').onclick=home}else rest()})}
+
+function rest(){const end=Date.now()+S.c.rest*60000;
+show(`<h1>Well done. Take a break.</h1><p>Move around. No screens.</p><h2 id="t"></h2><button class="go" id="nx" disabled>Start next block</button>`);
+const f=()=>{const l=end-Date.now();$('t').textContent=clock(l);if(l<=0){$('nx').disabled=false;clearInterval(tick)}};tick=setInterval(f,500);f();
+$('nx').onclick=()=>rate('How tired do you feel now?',v=>{S.before=v;block()})}
+
+function signs(r){if(r.blocks.length<2||r.blocks.some(b=>!b.full))return null;const a=r.blocks[0],z=r.blocks[r.blocks.length-1],s=[];
+if(z.perMin<a.perMin*.85)s.push('slower');if(z.pct<=a.pct-10)s.push('less accurate');if(z.drift>a.drift)s.push('more drifting');if(z.after-a.before>=2)s.push('more tired');if(z.breaks>a.breaks)s.push('more breaks');return s}
+
+function history(){if(!data.length)return '<h2>Results</h2><p>No tests yet. Do one practice, then start day 1.</p>';
+const full=data.map(signs).filter(x=>x),hit=full.filter(x=>x.length>=2).length;
+return `<h2>Results</h2><p><b>${hit} of ${full.length}</b> complete tests show 2 or more fatigue signs.${full.length<7?' Collect at least 7 before judging.':hit>full.length/2?' This happens on most days. Show the results to your paediatrician.':' This does not happen on most days.'}</p>
+<div class="wrap"><table><tr><th>Test</th><th>Block</th><th>Sums</th><th>Correct %</th><th>Per min</th><th>Drifts</th><th>Breaks</th><th>Tired</th></tr>${data.map((r,i)=>r.blocks.map((b,j)=>`<tr><td>${j?'':`${i+1}<br>${r.date.split(',')[0]}<br>${(signs(r)||['incomplete']).join(', ')||'no signs'}`}</td><td>${j+1}</td><td>${b.done}</td><td>${b.pct}</td><td>${b.perMin}</td><td>${b.drift}</td><td>${b.breaks}</td><td>${b.before}→${b.after}</td></tr>`).join('')).join('')}</table></div>
+<div class="row"><button id="csv">Download results (CSV)</button><button id="del">Erase results</button></div>`}
+
+function csv(){const keys=['done','pct','perMin','secs','drift','breaks','breakSecs','before','after','mins','full'];
+const rows=[['test','date','settings','block',...keys]];data.forEach((r,i)=>r.blocks.forEach((b,j)=>rows.push([i+1,r.date,r.set,j+1,...keys.map(k=>b[k])])));
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>`"${v}"`).join(',')).join('\n')],{type:'text/csv'}));a.download='maths-focus-results.csv';a.click()}
+home();
+</script></body></html>
