@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Path to level 4</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <h1>Meeting Grade 2 expectations. Level 4 is the climb ahead.</h1>
+   <p class="lead">His second-term report ticks 141 skills. Most sit at level 2, which the school defines as meeting expectations. No skill is at level 4 yet, so there is room to grow everywhere, and only one skill needs catching up.</p>
+   <div id="counts" class="counts"></div>
+  </div>
+  <figure>
+   <figcaption><b>Where each area stands out of 4</b><span>Coloured steps are reached; pale steps are the gap.</span></figcaption>
+   <div id="chart"></div>
+  </figure>
+ </div>
+</header>
+<nav class="scroll"><a href="#gaps">Where he lags</a><a href="#taught">What was taught</a><a href="#plan">12-week plan</a><a href="#practice">Practice</a><a href="#skills">Skill tracker</a><a href="#road">Road to level 4</a><a href="#backup">Move progress</a></nav>
+<p id="status" class="status" role="status">Loading saved progress…</p>
+
+<main>
+<section class="band" id="gaps"><div class="wrap">
+ <h2>Five gaps to work on first</h2>
+ <p>Each gap is the distance from his current average to level 4. The teachers' comments in English and maths point to one shared thread: he grasps ideas quickly when attentive, and needs steadier attention and consistency.</p>
+ <div id="prio"></div>
+ <div class="two">
+  <div><h3>Strengths to build on</h3><p>Music and dance are level 3 in every skill. So are tenses, mental sums, making up his own word problems, and following instructions in Hindi. He does well when he is moving, speaking or performing, so the plan lets him act out, sing or say an answer before he writes it.</p></div>
+  <div><h3>What changed since last term</h3><div id="trend"></div><p class="small">The report prints earlier scores for six subjects. The other three did not change: art 2.6, music 3 and dance 3.</p></div>
+ </div>
+</div></section>
+
+<section class="band blue" id="taught"><div class="wrap">
+ <h2>What has been taught this term</h2>
+ <div id="topics"></div>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+ <h2>A 12-week plan, about 25 minutes a day</h2>
+ <p>Monday to Friday, from 28 December 2026 to 19 March 2027. Tick a day when it is done. Miss a day without worry and carry on with the next one.</p>
+ <ol class="routine"><li><b>5 min</b>He packs his own bag and lays out tomorrow's things.</li><li><b>8 min</b>First half of the day's activity.</li><li><b>2 min</b>Dance or movement break.</li><li><b>10 min</b>Second half, ending with "Tell me how you know".</li></ol>
+ <div class="weekbar"><button id="prev" type="button">Earlier</button><div><b id="wkname"></b><span id="wkdate"></span></div><button id="next" type="button">Later</button></div>
+ <p id="wkgoal" class="goal"></p>
+ <div id="days"></div>
+ <p id="plansum" class="small"></p>
+</div></section>
+
+<section class="band yellow" id="practice"><div class="wrap">
+ <h2>Practice together</h2>
+ <p>Pick a subject and a step. Each round has five questions. Move up a step once he gets four or more right in two rounds on different days.</p>
+ <div class="picker"><div id="subs" role="group" aria-label="Subject"></div><div id="steps" role="group" aria-label="Step"></div></div>
+ <div id="game" class="game"></div>
+ <div id="rounds"></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+ <h2>Skill tracker</h2>
+ <p>Tap the level you see at home. Give a 3 when he does it alone most of the time, and a 4 when he does it every time, in new situations, and can explain it. Tap the same level again to go back to the school's mark, which is outlined.</p>
+ <div class="filters"><label for="fa">Area</label><select id="fa"></select><label class="chk" for="fl"><input type="checkbox" id="fl">Only below level 3</label></div>
+ <div id="list"></div>
+</div></section>
+
+<section class="band blue" id="road"><div class="wrap">
+ <h2>The road from here to level 4</h2>
+ <div id="roadmap" class="road"></div>
+ <p>Level 4 means going beyond what Grade 2 asks, consistently. It is a stretch goal, and a child who holds level 3 is doing well. These dates are targets, not a forecast. One term's change is too little evidence to predict a finish date.</p>
+ <h3>Questions for his teacher</h3>
+ <ul>
+  <li>What does a level 4 answer look like in your class? Could we see a sample?</li>
+  <li>When does his attention drift: long instructions, writing, or later in the day?</li>
+  <li>Which belongings or routines earned the level 1, and what reminder works at school?</li>
+  <li>Hindi language skills went from 2.3 to 2.2. Is it writing, sentence building or grammar?</li>
+ </ul>
+ <p class="small">Average levels are worked out from the ticks in the report, so they can differ slightly from the school's rounded figures. The activities and practice questions are suggestions for home, not school material. If trouble paying attention shows up often both at home and at school, raise it with his teacher and his paediatrician.</p>
+</div></section>
+<section class="band" id="backup"><div class="wrap">
+ <h2>Move progress to another device</h2>
+ <p>Progress is saved in this browser only. To carry it to another phone or computer, copy the code here, then paste it there and choose Load.</p>
+ <textarea id="code" rows="4" aria-label="Progress code" placeholder="Progress code"></textarea>
+ <div class="filters"><button type="button" id="copy">Copy my progress</button><button type="button" id="load">Load pasted code</button></div>
+ <p id="bmsg" role="status"></p>
+</div></section>
+</main>
+<script src="skills.js"></script>
+<script src="content.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
