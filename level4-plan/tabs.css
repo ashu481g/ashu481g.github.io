@@ -1,0 +1,13 @@
+/* Shared by the whole page */
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:64px}
+body{--strip:light-dark(#1f4a63,#0d2f43);--open:light-dark(#f7cf5c,#5a4710);--text:light-dark(#1b2730,#f1f4f5);margin:0;background:var(--strip)}
+body[data-tab=hi]{--strip:light-dark(#3a2670,#1b1236);--open:light-dark(#ffb81f,#2a1d4d);--text:light-dark(#2a1d4d,#fff4d8)}
+body[data-tab=en]{--strip:light-dark(#12405f,#071c2e);--open:light-dark(#63cbf5,#0c2c46);--text:light-dark(#0f2f4a,#eaf7ff)}
+.tabs{background:var(--strip);display:flex;gap:6px;padding:10px max(3vw,16px) 0;justify-content:center}
+.tabs button{flex:0 1 220px;font:700 20px/1.2 "Baloo 2","Noto Sans Devanagari",system-ui,sans-serif;border:0;border-radius:14px 14px 0 0;background:#ffffff26;color:#fff;min-height:52px;padding:6px 8px;cursor:pointer}
+.tabs [aria-selected=true]{background:var(--open);color:var(--text)}
+.tabs button:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.panel{min-height:calc(100vh - 62px)}

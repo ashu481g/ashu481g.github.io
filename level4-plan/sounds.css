@@ -1,0 +1,61 @@
+/* Hindi and English tabs */
+.sounds{--bg:light-dark(#ffb81f,#2a1d4d);--ink:light-dark(#2a1d4d,#fff4d8);--card:light-dark(#fffdf6,#3b2c66);--deep:light-dark(#3a2670,#1b1236);--red:light-dark(#d3203a,#ff8494);--onred:light-dark(#fff,#2a1d4d);--hot:#ffb81f;--onhot:#2a1d4d;--pale:#fff4d8}
+#en{--bg:light-dark(#63cbf5,#0c2c46);--ink:light-dark(#0f2f4a,#eaf7ff);--card:light-dark(#fff,#1c4a6e);--deep:light-dark(#12405f,#071c2e);--red:light-dark(#c8321a,#ff9a83);--onred:light-dark(#fff,#0f2f4a);--hot:#ffd54a;--onhot:#0f2f4a;--pale:#eaf7ff}
+.sounds{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.4 "Baloo 2","Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+.sounds .head{max-width:1240px;margin:auto;padding:20px max(3vw,16px) 14px}
+.sounds .head p{margin:0}
+.sounds .t{font-size:clamp(32px,5vw,50px);line-height:1.15;font-weight:800;margin:0}
+.sounds .note{max-width:1240px;margin:0 auto 12px;padding:12px max(3vw,16px);background:var(--red);color:var(--onred)}
+.sounds .cols{max-width:1240px;margin:auto;padding:0 max(3vw,16px) 40px;display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:24px;align-items:start}
+.sounds button,.sounds select,.sounds .word{font:inherit;color:var(--ink);border:0;border-radius:12px;min-height:46px;background:var(--card);padding:6px 16px}
+.sounds button,.sounds select{cursor:pointer}
+.sounds .main{background:var(--red);color:var(--onred);font-weight:700}
+.sounds button:disabled{opacity:.45}
+.sounds :focus-visible{outline:4px solid var(--red);outline-offset:2px}
+.sounds .pick h2{font-size:16px;font-weight:700;margin:10px 0 4px}
+.sounds .pick h2:first-child{margin-top:0}
+.sounds .pick div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.sounds .pick button{padding:4px;font-size:23px;font-weight:700;line-height:1.35}
+.sounds .pick .wide{grid-column:1/-1;font-size:20px}
+#en .pick div{grid-template-columns:repeat(6,minmax(0,1fr))}
+#en .pick .snd{grid-template-columns:repeat(4,minmax(0,1fr))}
+#en .pick .sets{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sounds .pick .sets button{font-size:16px}
+.sounds .pick [aria-pressed=true]{background:var(--red);color:var(--onred)}
+.sounds .board{background:var(--deep);border-radius:24px;padding:clamp(14px,2.4vw,28px);color:var(--pale)}
+.sounds .bar{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.sounds .bar .ctl{flex:1 1 260px}
+#hi .big{font-size:clamp(88px,14vw,150px);line-height:1.3;font-weight:700;color:var(--hot);min-width:1.5em;text-align:center}
+.sounds .name{margin:0;font-size:18px;font-weight:700}
+#en .big b{display:block;font-size:clamp(58px,10vw,112px);line-height:1.1;color:var(--hot);overflow-wrap:anywhere}
+#en .big span{display:block;font-size:26px;min-height:1.4em}
+.sounds .ctl,.sounds .form{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.sounds .ctl label{display:flex;gap:8px;align-items:center;min-height:46px}
+.sounds .ctl select{max-width:210px;padding:6px 10px}
+.sounds .ctl input{width:26px;height:26px;margin:0;accent-color:var(--hot)}
+.sounds .word{flex:1 1 180px;font-size:24px}
+.sounds .form{margin:0 0 14px}
+.sounds .msg{min-height:1.5em;margin:8px 0}
+.sounds .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px}
+#hi .tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sounds .tiles button{padding:10px 4px;line-height:1.3;transition:transform .12s}
+.sounds .tiles b{display:block;font-size:clamp(23px,2.6vw,29px);font-weight:700}
+#hi .tiles b{font-size:clamp(34px,4.6vw,54px)}
+.sounds .tiles em{font-style:normal;color:var(--red)}
+.sounds .tiles span{font-size:16px}
+.sounds .tiles .on{background:var(--hot);color:var(--onhot);transform:scale(1.05)}
+.sounds .tiles .on em{color:#a82410}
+.sounds .tiles .no{opacity:.35}
+.sounds .nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+@media(max-width:820px){
+.sounds .cols{grid-template-columns:minmax(0,1fr)}
+.sounds .board{order:-1}
+.sounds .pick div,#en .pick div{grid-template-columns:repeat(auto-fill,minmax(50px,1fr))}
+}
+@media(max-width:460px){
+.sounds .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+#hi .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+
+}

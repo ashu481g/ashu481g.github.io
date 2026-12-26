@@ -5,10 +5,18 @@
 <title>Path to level 4</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="tabs.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sounds.css">
 </head>
-<body>
+<body data-tab="plan">
+<div class="tabs" role="tablist" aria-label="Sections">
+ <button type="button" role="tab" id="tab-plan" aria-controls="home">Plan</button>
+ <button type="button" role="tab" id="tab-hi" aria-controls="hi" lang="hi">हिन्दी</button>
+ <button type="button" role="tab" id="tab-en" aria-controls="en">English</button>
+</div>
+<div id="home" class="panel plan" role="tabpanel" aria-labelledby="tab-plan">
 <header class="band">
  <div class="wrap top">
   <div>
@@ -54,6 +62,7 @@
 <section class="band yellow" id="practice"><div class="wrap">
  <h2>Practice together</h2>
  <p>Pick a subject and a step. Each round has five questions. Move up a step once he gets four or more right in two rounds on different days.</p>
+ <p class="hear">Need to hear it first? <a href="#hindi" lang="hi">हिन्दी अक्षर सुनो</a><a href="#english">Hear and spell English words</a></p>
  <div class="picker"><div id="subs" role="group" aria-label="Subject"></div><div id="steps" role="group" aria-label="Step"></div></div>
  <div id="game" class="game"></div>
  <div id="rounds"></div>
@@ -87,9 +96,69 @@
  <p id="bmsg" role="status"></p>
 </div></section>
 </main>
+</div>
+<section id="hi" class="panel sounds" role="tabpanel" aria-labelledby="tab-hi" lang="hi" hidden>
+<div class="head">
+ <h2 class="t">हिन्दी बारहखड़ी</h2>
+ <p lang="en">Choose a letter, then tap any box to hear it.</p>
+</div>
+<p id="hi-note" class="note" lang="en" role="status" hidden></p>
+<div class="cols">
+ <section id="hi-pick" class="pick" aria-label="अक्षर चुनो"></section>
+ <section id="hi-board" class="board">
+  <div class="bar">
+   <div id="hi-big" class="big" aria-live="polite"></div>
+   <div class="ctl">
+    <button type="button" id="hi-play" class="play main">पूरी पंक्ति सुनो</button>
+    <button type="button" id="hi-game" class="game">सुनो और ढूँढो</button>
+    <label for="hi-speed">गति <select id="hi-speed" class="speed"><option value=".5">बहुत धीरे</option><option value=".75" selected>धीरे</option><option value="1">सामान्य</option></select></label>
+    <label for="hi-voice" id="hi-vl" class="vl" hidden>आवाज़ <select id="hi-voice" class="voice"></select></label>
+   </div>
+  </div>
+  <p id="hi-msg" class="msg" role="status"></p>
+  <div id="hi-tiles" class="tiles"></div>
+  <div class="nav"><button type="button" id="hi-prev" class="prev">पिछला अक्षर</button><button type="button" id="hi-next" class="next">अगला अक्षर</button></div>
+ </section>
+</div>
+</section>
+<section id="en" class="panel sounds" role="tabpanel" aria-labelledby="tab-en" lang="en" hidden>
+<div class="head">
+ <h2 class="t">English word sounds</h2>
+ <p>Choose a letter, a sound or a word set. Tap a word to hear it.</p>
+</div>
+<p id="en-note" class="note" role="status" hidden></p>
+<div class="cols">
+ <section id="en-pick" class="pick" aria-label="Choose words"></section>
+ <section id="en-board" class="board">
+  <h2 id="en-name" class="name"></h2>
+  <div id="en-big" class="big" aria-live="polite"><b></b><span lang="hi"></span></div>
+  <div class="ctl">
+   <button type="button" id="en-play" class="play main">Play all</button>
+   <button type="button" id="en-find" class="find">Listen and find</button>
+   <button type="button" id="en-spell" class="spell">Listen and spell</button>
+   <label for="en-abc"><input type="checkbox" id="en-abc" class="abc">Spell aloud</label>
+   <label for="en-speed">Speed <select id="en-speed" class="speed"><option value=".5">Very slow</option><option value=".75" selected>Slow</option><option value="1">Normal</option></select></label>
+   <label for="en-voice" id="en-vl" class="vl" hidden>Voice <select id="en-voice" class="voice"></select></label>
+  </div>
+  <p id="en-msg" class="msg" role="status"></p>
+  <form id="en-form" class="form" hidden autocomplete="off">
+   <button type="button" id="en-again" class="again">Hear it again</button>
+   <input id="en-word" class="word" aria-label="Type the word" placeholder="Type the word" autocapitalize="none" autocorrect="off" spellcheck="false">
+   <button class="main">Check</button><button type="button" id="en-skip" class="skip">Show me</button>
+  </form>
+  <div id="en-tiles" class="tiles"></div>
+  <div class="nav"><button type="button" id="en-prev" class="prev">Previous</button><button type="button" id="en-next" class="next">Next</button></div>
+ </section>
+</div>
+</section>
 <script src="skills.js"></script>
 <script src="content.js"></script>
 <script src="store.js"></script>
 <script src="app.js"></script>
+<script src="hindi-letters.js"></script>
+<script src="english-words.js"></script>
+<script src="hindi.js"></script>
+<script src="english.js"></script>
+<script src="tabs.js"></script>
 </body>
 </html>
